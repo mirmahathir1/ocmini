@@ -4,11 +4,12 @@
 set -euo pipefail
 
 dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-mkdir -p "$dir/workspace" "$dir/logs"
+# Start every run with an empty workspace.
+rm -rf "$dir/workspace"
+mkdir "$dir/workspace"
 docker build -t ocmicro "$dir"
 exec docker run --rm -it \
   -v "$dir/.openai_key:/app/.openai_key:ro" \
   -v "$dir/workspace:/workspace" \
-  -v "$dir/logs:/app/logs" \
   --entrypoint bash \
   ocmicro

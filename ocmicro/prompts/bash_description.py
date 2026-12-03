@@ -29,8 +29,6 @@ Before executing the command, please follow these steps:
 
 Usage notes:
   - The command argument is required.
-  - If the output exceeds {max_lines} lines or {max_bytes} bytes, it will be truncated and the full output will be written to a file. You can use `sed -n` to read specific sections or `grep` to search the full content. Do NOT use `head`, `tail`, or other truncation commands to limit output; the full output will already be captured to a file for more precise searching.
-
   - Communicate by outputting text directly, NOT with echo/printf.
   - When issuing multiple commands:
     - If the commands are independent and can run in parallel, make multiple bash tool calls in a single message. For example, if you need to run "git status" and "git diff", send a single message with two bash tool calls in parallel.
