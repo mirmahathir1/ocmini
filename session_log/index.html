@@ -20,9 +20,9 @@
     .muted { color: #626b73; }
     section + section { margin-top: 2rem; }
     ul { margin: 0; padding: 0; list-style: none; }
-    .sections, .turns { display: grid; gap: .75rem; }
+    .sections, .steps { display: grid; gap: .75rem; }
     .sections { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-    .turns { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+    .steps { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
     a {
       display: block;
       height: 100%;
@@ -37,7 +37,7 @@
     a:focus-visible { outline: 3px solid #0b5ed7; outline-offset: 3px; }
     a strong { display: block; font-weight: 600; }
     a span { display: block; margin-top: .25rem; color: #626b73; font-size: .875rem; }
-    .turns a { text-align: center; font-weight: 600; }
+    .steps a { text-align: center; font-weight: 600; }
     @media (prefers-color-scheme: dark) {
       body { background: #181b1f; color: #f1f3f5; }
       .muted, a span { color: #adb5bd; }
@@ -52,7 +52,8 @@
     <header>
       <h1>Session log</h1>
       <p>Building tsum CSV summary CLI</p>
-      <p class="muted">25 turns · 26 requests · 1 auxiliary request</p>
+      <p class="muted">1 turn · 25 steps · 26 requests · 1 auxiliary request</p>
+      <p class="muted">A step is one model request plus the tools it calls. The logger labels each step <code>TURN n</code>, but the whole run answers one prompt, so it is a single turn.</p>
       <p class="muted">Open a section, then click a timestamped entry to expand it. Expand JSON and click a string to preview its decoded text.</p>
     </header>
 
@@ -75,40 +76,40 @@
           <li>
             <a href="session/02_session_title.html">
               <strong>Session title</strong>
-              <span>A side request that names the session, outside the agent's turns</span>
+              <span>A side request that names the session, outside the agent's steps</span>
             </a>
           </li>
         </ul>
       </section>
 
-      <section aria-labelledby="turns-heading">
-        <h2 id="turns-heading">Turns</h2>
-        <ul class="turns">
-          <li><a href="session/turns/turn_01.html">Turn 01</a></li>
-          <li><a href="session/turns/turn_02.html">Turn 02</a></li>
-          <li><a href="session/turns/turn_03.html">Turn 03</a></li>
-          <li><a href="session/turns/turn_04.html">Turn 04</a></li>
-          <li><a href="session/turns/turn_05.html">Turn 05</a></li>
-          <li><a href="session/turns/turn_06.html">Turn 06</a></li>
-          <li><a href="session/turns/turn_07.html">Turn 07</a></li>
-          <li><a href="session/turns/turn_08.html">Turn 08</a></li>
-          <li><a href="session/turns/turn_09.html">Turn 09</a></li>
-          <li><a href="session/turns/turn_10.html">Turn 10</a></li>
-          <li><a href="session/turns/turn_11.html">Turn 11</a></li>
-          <li><a href="session/turns/turn_12.html">Turn 12</a></li>
-          <li><a href="session/turns/turn_13.html">Turn 13</a></li>
-          <li><a href="session/turns/turn_14.html">Turn 14</a></li>
-          <li><a href="session/turns/turn_15.html">Turn 15</a></li>
-          <li><a href="session/turns/turn_16.html">Turn 16</a></li>
-          <li><a href="session/turns/turn_17.html">Turn 17</a></li>
-          <li><a href="session/turns/turn_18.html">Turn 18</a></li>
-          <li><a href="session/turns/turn_19.html">Turn 19</a></li>
-          <li><a href="session/turns/turn_20.html">Turn 20</a></li>
-          <li><a href="session/turns/turn_21.html">Turn 21</a></li>
-          <li><a href="session/turns/turn_22.html">Turn 22</a></li>
-          <li><a href="session/turns/turn_23.html">Turn 23</a></li>
-          <li><a href="session/turns/turn_24.html">Turn 24</a></li>
-          <li><a href="session/turns/turn_25.html">Turn 25</a></li>
+      <section aria-labelledby="steps-heading">
+        <h2 id="steps-heading">Steps</h2>
+        <ul class="steps">
+          <li><a href="session/steps/step_01.html">Step 01</a></li>
+          <li><a href="session/steps/step_02.html">Step 02</a></li>
+          <li><a href="session/steps/step_03.html">Step 03</a></li>
+          <li><a href="session/steps/step_04.html">Step 04</a></li>
+          <li><a href="session/steps/step_05.html">Step 05</a></li>
+          <li><a href="session/steps/step_06.html">Step 06</a></li>
+          <li><a href="session/steps/step_07.html">Step 07</a></li>
+          <li><a href="session/steps/step_08.html">Step 08</a></li>
+          <li><a href="session/steps/step_09.html">Step 09</a></li>
+          <li><a href="session/steps/step_10.html">Step 10</a></li>
+          <li><a href="session/steps/step_11.html">Step 11</a></li>
+          <li><a href="session/steps/step_12.html">Step 12</a></li>
+          <li><a href="session/steps/step_13.html">Step 13</a></li>
+          <li><a href="session/steps/step_14.html">Step 14</a></li>
+          <li><a href="session/steps/step_15.html">Step 15</a></li>
+          <li><a href="session/steps/step_16.html">Step 16</a></li>
+          <li><a href="session/steps/step_17.html">Step 17</a></li>
+          <li><a href="session/steps/step_18.html">Step 18</a></li>
+          <li><a href="session/steps/step_19.html">Step 19</a></li>
+          <li><a href="session/steps/step_20.html">Step 20</a></li>
+          <li><a href="session/steps/step_21.html">Step 21</a></li>
+          <li><a href="session/steps/step_22.html">Step 22</a></li>
+          <li><a href="session/steps/step_23.html">Step 23</a></li>
+          <li><a href="session/steps/step_24.html">Step 24</a></li>
+          <li><a href="session/steps/step_25.html">Step 25</a></li>
         </ul>
       </section>
 

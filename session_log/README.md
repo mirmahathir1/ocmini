@@ -10,7 +10,7 @@ This folder holds the design and a real example:
 | Path | What it is |
 |---|---|
 | [logplan.md](logplan.md) | The plan, with an "As built" section on where the build departed from it |
-| [session/](session/) | One real log (a 25-turn `tsum` build run), split by hand into pieces so it's easier to read. ocmini itself always writes a single file. The unsplit original is [../20260927T030602Z-23167.log](../20260927T030602Z-23167.log) |
+| [session/](session/) | One real log (a one-turn, 25-step `tsum` build run), split by hand into pieces so it's easier to read. ocmini itself always writes a single file. The unsplit original is [../20260927T030602Z-23167.log](../20260927T030602Z-23167.log) |
 
 The code lives in [packages/opencode/src/session/log.ts](../packages/opencode/src/session/log.ts)
 (the logger) and [log-scrub.ts](../packages/opencode/src/session/log-scrub.ts) (the
@@ -42,7 +42,7 @@ bun dev run --log-dir ~/ocmini-logs "fix the tests"   # one-shot
   so this is how you find the current one.
 
 Nothing is ever deleted. Files grow quickly, because the Responses API resends the
-whole conversation on every request. The example run, 25 turns long, is about 18,600
+whole conversation on every request. The example run, 25 steps long, is about 18,600
 lines. A long run can reach tens of megabytes.
 
 ## Reading a log
@@ -62,7 +62,7 @@ prefixed with its offset from the request.
 That fixed format makes the log easy to grep:
 
 ```bash
-grep -n '── TURN'          latest.log   # turn boundaries
+grep -n '── TURN'          latest.log   # step boundaries
 grep -n '── REQUEST'       latest.log   # every HTTP call to the provider
 grep -n '── TOOL #[0-9]* ──' latest.log # tool calls (use 'END ──' for results)
 grep -n '── RETRY\|── ERROR\|── LOG' latest.log
@@ -70,10 +70,13 @@ grep -n '── RETRY\|── ERROR\|── LOG' latest.log
 
 **Scope** names the session that caused the block: `main` for the top-level session
 (`main#2`, … if the process starts more), and `sub#1 explore`, `sub#2 …` for
-sub-agents. Turn numbers count agent turns in that scope. A pass through the prompt
-loop that only compacts or runs a queued subtask doesn't count as a turn. Requests that
-aren't agent turns (`title`, `compaction` and `summary`) show `aux` in place of the turn
-number. The example log was written before this, so its title request says `turn 1`.
+sub-agents. The log's turn numbers are really step numbers: each `TURN n` is one model
+call by the agent in that scope, plus the tools it asks for. A turn, as opencode uses the
+word, is the whole response to one user prompt, and it can take many steps, so the
+example run is one turn of 25 steps. A pass through the prompt loop that only compacts
+or runs a queued subtask doesn't count as a step. Requests that aren't agent steps
+(`title`, `compaction` and `summary`) show `aux` in place of the step number. The
+example log was written before this, so its title request says `turn 1`.
 
 ### Block kinds
 
@@ -83,7 +86,7 @@ number. The example log was written before this, so its title request says `turn
 | `CONFIG` | Each config file loaded | Its path |
 | `SESSION` | A session or sub-agent session is created | Id, parent, directory, title, agent, permission rules |
 | `USER PROMPT` | The user submits a prompt | The text, verbatim, prefixed with `> ` |
-| `TURN n` / `TURN n END` | Start and end of each agent turn | Agent and model; the outcome, finish reason and running totals |
+| `TURN n` / `TURN n END` | Start and end of each agent step (the logger calls it a turn) | Agent and model; the outcome, finish reason and running totals |
 | `AGENT` | Once per scope and agent, and again if it changes | The tools offered and the permission rules in effect |
 | `CONTEXT` | Once per scope, and again if it changes | Instruction files (`AGENTS.md` …) and skills loaded |
 | `MODEL` | Once per scope and agent, and again if it changes | Model id with the `-contributor-free` check, base URL, runtime (`ai-sdk` or `native`), provider options (`store`, `include`, reasoning effort), max output |
@@ -104,16 +107,16 @@ number. The example log was written before this, so its title request says `turn
 | `ERROR` | An uncaught exception, unhandled rejection, or CLI error | Message and stack |
 | `LOG WARN` / `LOG ERROR` | The Effect logger emits Warn or higher | The log line |
 | `SIGNAL` | SIGINT/SIGTERM/SIGHUP that ocmini itself handles | The signal |
-| footer (`════ session end ════`) | Process exit, signal or crash | Exit reason and code; wall time with time spent waiting on the user and on rate limits; turns, requests (aux), retries, 429s; tokens by category; calls per tool; questions, denials, compactions, errors |
+| footer (`════ session end ════`) | Process exit, signal or crash | Exit reason and code; wall time with time spent waiting on the user and on rate limits; steps (labelled `turns`), requests (aux), retries, 429s; tokens by category; calls per tool; questions, denials, compactions, errors |
 
 The footer holds the numbers `ocmini-spec.md` §7 grades on, so the log alone is
 enough to score a run.
 
 **The file isn't strictly in order.** A `RESPONSE #n` block is written only once
 its stream has finished. That keeps concurrent streams, such as the title call that
-runs alongside turn 1, from interleaving, but it means the tool calls the model asked
+runs alongside step 1, from interleaving, but it means the tool calls the model asked
 for can appear above the response that requested them (see
-[turns/turn_01.log](session/turns/turn_01.log)). If a stream is still open at exit
+[steps/step_01.html](session/steps/step_01.html)). If a stream is still open at exit
 or crash, its block is written anyway and marked `unfinished`.
 
 ## How it works
@@ -271,7 +274,7 @@ in `git status`).
 | `packages/opencode/test/session/log.test.ts` | Path resolution, the pid guard, block format, request/stream capture with the auth header masked, summaries, write-failure handling |
 | `packages/opencode/test/session/log-scrub.test.ts` | Each token shape, env values, `.env` lines, private keys; `encrypted_content` and look-alike names left alone |
 | `packages/opencode/test/session/log-hooks.test.ts` | Permission decisions by rule, asks and replies; questions and answers logged verbatim |
-| `packages/opencode/test/cli/log/session-log.test.ts` | End to end through the CLI against a replay server: the flag's rules (required, not needed for `--help`, relative paths, unwritable folder, `latest.log`), and that prompts, turns, retries after a 429, tool calls, refused permissions, sub-agents, forced compaction, todos, interrupts, crashes and the append-mode footer all land in the log |
+| `packages/opencode/test/cli/log/session-log.test.ts` | End to end through the CLI against a replay server: the flag's rules (required, not needed for `--help`, relative paths, unwritable folder, `latest.log`), and that prompts, steps, retries after a 429, tool calls, refused permissions, sub-agents, forced compaction, todos, interrupts, crashes and the append-mode footer all land in the log |
 | `packages/opencode/test/parity/wire.test.ts` | That the wire is unchanged with the logger in place |
 
 The full-screen TUI has no automated test. It was checked by hand in a

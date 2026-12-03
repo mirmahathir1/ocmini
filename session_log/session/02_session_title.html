@@ -187,15 +187,15 @@
       .json-tree-boolean { color: #c5a3ff; }
     }
   </style>
-  <style id="turn-navigation-style">
-    .turn-header {
+  <style id="step-navigation-style">
+    .step-header {
       position: sticky;
       top: 0;
       z-index: 1000;
       background: var(--bs-body-bg, #fff);
     }
-    .turn-header .json-fold-toolbar { position: static; }
-    .turn-navigation {
+    .step-header .json-fold-toolbar { position: static; }
+    .step-navigation {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -205,8 +205,8 @@
       border-bottom: 1px solid var(--bs-border-color, #dee2e6);
       font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .turn-pagination { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .turn-navigation a, .turn-navigation button {
+    .step-pagination { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .step-navigation a, .step-navigation button {
       display: inline-block;
       border: 1px solid var(--bs-border-color, #ced4da);
       border-radius: .35rem;
@@ -216,24 +216,24 @@
       font: inherit;
       text-decoration: none;
     }
-    .turn-navigation a:hover { background: var(--bs-tertiary-bg, #f8f9fa); }
-    .turn-navigation a:focus-visible { outline: 2px solid #0b5ed7; outline-offset: 2px; }
-    .turn-navigation button:disabled { color: #6c757d; opacity: .65; cursor: default; }
-    .turn-position { color: var(--bs-body-color, #212529); }
+    .step-navigation a:hover { background: var(--bs-tertiary-bg, #f8f9fa); }
+    .step-navigation a:focus-visible { outline: 2px solid #0b5ed7; outline-offset: 2px; }
+    .step-navigation button:disabled { color: #6c757d; opacity: .65; cursor: default; }
+    .step-position { color: var(--bs-body-color, #212529); }
   </style>
 </head>
 <body class="bg-body-tertiary">
-  <header class="turn-header">
-    <nav class="turn-navigation" aria-label="Session title navigation">
+  <header class="step-header">
+    <nav class="step-navigation" aria-label="Session title navigation">
       <a href="../index.html">← Back to index</a>
-      <span class="turn-position">Session title</span>
-      <div class="turn-pagination">
-        <a href="turns/turn_01.html" rel="next">Turn 01 →</a>
+      <span class="step-position">Session title</span>
+      <div class="step-pagination">
+        <a href="steps/step_01.html" rel="next">Step 01 →</a>
       </div>
     </nav>
   </header>
   <main class="container-fluid p-3 p-md-4">
-    <p class="mb-3">This request names the session. It started during turn 1 and finished during turn 2, but it isn't part of the agent's loop, and the agent doesn't wait for it. Its entries say <code>turn 1</code> because this log was written before the logger labelled side requests <code>aux</code>.</p>
+    <p class="mb-3">This request names the session. It started during step 1 and finished during step 2, but it isn't part of the agent's loop, and the agent doesn't wait for it. Its entries say <code>turn 1</code> because this log was written before the logger labelled side requests <code>aux</code>. The logger calls each step a turn, so <code>turn 1</code> means step 1.</p>
     <div class="card shadow-sm">
       <div class="card-body p-0">
         <pre class="m-0 p-3 overflow-auto bg-body font-monospace" style="white-space: pre; tab-size: 4;">[21:06:18.623 +16.350s] ── MODEL ── main · agent title
@@ -661,10 +661,10 @@
       button.addEventListener("click", () => setAll(control.selector, control.collapsed));
       toolbar.append(button);
     });
-    document.querySelector(".turn-header").append(toolbar);
+    document.querySelector(".step-header").append(toolbar);
   })();
   </script>
   <script src="prompt-highlight.js"></script>
-  <script src="turn-diagram.js"></script>
+  <script src="step-diagram.js"></script>
 </body>
 </html>

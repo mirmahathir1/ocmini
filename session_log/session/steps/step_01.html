@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>turn_01.log</title>
+  <title>step_01.log</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <style id="json-fold-style">
@@ -187,15 +187,15 @@
       .json-tree-boolean { color: #c5a3ff; }
     }
   </style>
-  <style id="turn-navigation-style">
-    .turn-header {
+  <style id="step-navigation-style">
+    .step-header {
       position: sticky;
       top: 0;
       z-index: 1000;
       background: var(--bs-body-bg, #fff);
     }
-    .turn-header .json-fold-toolbar { position: static; }
-    .turn-navigation {
+    .step-header .json-fold-toolbar { position: static; }
+    .step-navigation {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -205,8 +205,8 @@
       border-bottom: 1px solid var(--bs-border-color, #dee2e6);
       font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .turn-pagination { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .turn-navigation a, .turn-navigation button {
+    .step-pagination { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .step-navigation a, .step-navigation button {
       display: inline-block;
       border: 1px solid var(--bs-border-color, #ced4da);
       border-radius: .35rem;
@@ -216,25 +216,25 @@
       font: inherit;
       text-decoration: none;
     }
-    .turn-navigation a:hover { background: var(--bs-tertiary-bg, #f8f9fa); }
-    .turn-navigation a:focus-visible { outline: 2px solid #0b5ed7; outline-offset: 2px; }
-    .turn-navigation button:disabled { color: #6c757d; opacity: .65; cursor: default; }
-    .turn-position { color: var(--bs-body-color, #212529); }
+    .step-navigation a:hover { background: var(--bs-tertiary-bg, #f8f9fa); }
+    .step-navigation a:focus-visible { outline: 2px solid #0b5ed7; outline-offset: 2px; }
+    .step-navigation button:disabled { color: #6c757d; opacity: .65; cursor: default; }
+    .step-position { color: var(--bs-body-color, #212529); }
   </style>
 </head>
 <body class="bg-body-tertiary">
-  <header class="turn-header">
-    <nav class="turn-navigation" aria-label="Turn navigation">
+  <header class="step-header">
+    <nav class="step-navigation" aria-label="Step navigation">
       <a href="../../index.html">← Back to index</a>
-      <span class="turn-position">Turn 01 of 25</span>
-      <div class="turn-pagination">
-        <button type="button" disabled>← Previous turn</button>
-        <a href="turn_02.html" rel="next">Next turn →</a>
+      <span class="step-position">Step 01 of 25</span>
+      <div class="step-pagination">
+        <button type="button" disabled>← Previous step</button>
+        <a href="step_02.html" rel="next">Next step →</a>
       </div>
     </nav>
   </header>
   <main class="container-fluid p-3 p-md-4">
-    <p class="mb-3">A <a href="../02_session_title.html">session title request</a> also ran during this turn, but it isn't part of the agent's loop.</p>
+    <p class="mb-3">A <a href="../02_session_title.html">session title request</a> also ran during this step, but it isn't part of the agent's loop.</p>
     <div class="card shadow-sm">
       <div class="card-body p-0">
         <pre class="m-0 p-3 overflow-auto bg-body font-monospace" style="white-space: pre; tab-size: 4;">[21:06:18.592 +16.319s] ── TURN 1 ── main · agent build · opencode/muse-spark-1.3-contributor-free
@@ -1147,10 +1147,10 @@
       button.addEventListener("click", () => setAll(control.selector, control.collapsed));
       toolbar.append(button);
     });
-    document.querySelector(".turn-header").append(toolbar);
+    document.querySelector(".step-header").append(toolbar);
   })();
   </script>
   <script src="../prompt-highlight.js"></script>
-  <script src="../turn-diagram.js"></script>
+  <script src="../step-diagram.js"></script>
 </body>
 </html>

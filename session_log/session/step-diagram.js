@@ -1,4 +1,4 @@
-// Draws a sequence diagram at the top of each turn page: who acted on whom, in time order.
+// Draws a sequence diagram at the top of each step page: who acted on whom, in time order.
 //
 // A RESPONSE entry is written when its stream ends, so in the log a tool can sit
 // above the reply that asked for it. The diagram splits each reply into the moments
@@ -77,7 +77,7 @@
           add(time, "you", "ocmini", `replies: ${meta.at(-1)}`);
           break;
         case "TURN END":
-          add(time, "ocmini", "ocmini", `turn ends: ${meta.at(-1)}`);
+          add(time, "ocmini", "ocmini", `step ends: ${meta.at(-1)}`);
           break;
       }
     }
@@ -92,7 +92,7 @@
   }
 
   function openEntry(element) {
-    const header = document.querySelector(".turn-header");
+    const header = document.querySelector(".step-header");
     element.open = true;
     element.style.scrollMarginTop = `${header.offsetHeight + 8}px`;
     element.scrollIntoView({ block: "start" });
@@ -173,7 +173,7 @@
 
   function addStyles() {
     const style = document.createElement("style");
-    style.id = "turn-diagram-style";
+    style.id = "step-diagram-style";
     style.textContent = `
       .seq {
         --seq-bg: #fff;

@@ -1,6 +1,6 @@
 // Marks what in each logged prompt is not hardcoded in ocmini's source.
 //
-// Loaded after the viewer script on every turn page. It decorates the tree that
+// Loaded after the viewer script on every step page. It decorates the tree that
 // script built and changes no log text. Red means the text was filled in at
 // runtime: your prompt, model output, tool results, and environment values.
 // Plain means the text is a literal in ocmini's source. Anything these rules
@@ -191,7 +191,7 @@
     if (repeated) {
       const note = document.createElement("div");
       note.className = "ph-repeat-note";
-      note.textContent = `${repeated} items repeated from the previous turn are hidden`;
+      note.textContent = `${repeated} items repeated from the previous step are hidden`;
       rows.prepend(note);
     }
 
@@ -256,12 +256,12 @@
 
     const newOnly = document.createElement("button");
     newOnly.type = "button";
-    newOnly.textContent = "New this turn only";
+    newOnly.textContent = "New this step only";
     newOnly.setAttribute("aria-pressed", "false");
     newOnly.addEventListener("click", () => {
       const on = document.body.classList.toggle("ph-new-only");
       newOnly.setAttribute("aria-pressed", String(on));
-      newOnly.textContent = on ? "Show full prompts" : "New this turn only";
+      newOnly.textContent = on ? "Show full prompts" : "New this step only";
       if (on) showPrompts();
     });
 
