@@ -66,16 +66,16 @@ def turn(prompt):
     while True:
         # Send the whole conversation so far to the model and get back its reply items:
         # reasoning, text, and any bash calls it wants run before it answers.
-        items = step()
+        model_outputs = step()
         # The reply goes in first, so each tool output lands after the call it answers.
-        conversation.add_model_output(items)
+        conversation.add_model_output(model_outputs)
         # Pick out the tool calls the model wants run.
-        tool_calls = [item for item in items if item["type"] == "function_call"]
-        for call in tool_calls:
-            print(f"$ {json.loads(call['arguments'])['command']}")
-            output = tools.call_tool(call)
-            print(output)
-            conversation.add_tool_output(call, output)
+        tool_calls = [item for item in model_outputs if item["type"] == "function_call"]
+        for tool_call in tool_calls:
+            print(f"$ {json.loads(tool_call['arguments'])['command']}")
+            tool_output = tools.call_tool(tool_call)
+            print(tool_output)
+            conversation.add_tool_output(tool_call, tool_output)
         # No tool calls means the model has given its final answer, so the turn is over.
         if not tool_calls:
             return
