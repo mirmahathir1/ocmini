@@ -89,4 +89,5 @@ def main():
 
 
 if __name__ == "__main__":
+    print("opencode's agent loop started. Type a prompt and hit enter to run it. Ctrl-C to exit.")
     main()
