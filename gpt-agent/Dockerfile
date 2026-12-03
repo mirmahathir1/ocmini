@@ -14,7 +14,7 @@ FROM alpine:3.22
 
 RUN apk add --no-cache bash python3
 
-COPY main.py system_prompt.py utils.py tools.py conversation.py /app/
+COPY main.py utils.py tools.py conversation.py /app/
 COPY prompts/ /app/prompts/
 
 WORKDIR /workspace

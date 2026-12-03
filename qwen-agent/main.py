@@ -21,7 +21,7 @@ import urllib.request
 import conversation
 import tools
 import utils
-from system_prompt import SYSTEM_PROMPT
+from prompts.system_prompt import SYSTEM_PROMPT
 
 MODEL = "qwen3:8b-16k"
 URL = os.environ.get("OLLAMA_URL", "http://localhost:11434") + "/v1/responses"

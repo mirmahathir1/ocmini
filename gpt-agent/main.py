@@ -18,7 +18,7 @@ import urllib.request
 import conversation
 import tools
 import utils
-from system_prompt import SYSTEM_PROMPT
+from prompts.system_prompt import SYSTEM_PROMPT
 
 key = utils.api_key()
 tool_schemas = [tools.bash_tool()]
