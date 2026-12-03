@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Open a bash shell in the ocmicro container, with the same mounts the agent gets.
-# From there, start the agent with: python3 /app/main.py
+# The agent (python3 /app/main.py) starts right away; when it exits you are left in bash.
 set -euo pipefail
 
 dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -12,4 +12,4 @@ exec docker run --rm -it \
   -v "$dir/.openai_key:/app/.openai_key:ro" \
   -v "$dir/workspace:/workspace" \
   --entrypoint bash \
-  ocmicro
+  ocmicro -c 'python3 /app/main.py; exec bash'
