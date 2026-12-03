@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""qwen-agent: ocmicro's agent loop, pointed at qwen3 running locally in Ollama.
+"""qwen-agent: gpt-agent's agent loop, pointed at qwen3 running locally in Ollama.
 
 Same request as opencode sends for OpenAI reasoning models, minus streaming: a
 stateless Responses API call (store: false) that replays every reasoning item,

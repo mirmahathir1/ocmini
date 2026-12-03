@@ -1,14 +1,14 @@
-# Sandbox for ocmicro. The agent runs every command as root with no permission
+# Sandbox for gpt-agent. The agent runs every command as root with no permission
 # checks, so this container is the only boundary between it and your machine.
 #
 # From the repo root:
-#   docker build -t ocmicro ocmicro
+#   docker build -t gpt-agent gpt-agent
 #   docker run --rm -it \
-#     -v "$PWD/ocmicro/.openai_key:/app/.openai_key:ro" \
-#     -v "$PWD/ocmicro/workspace:/workspace" \
-#     ocmicro
+#     -v "$PWD/gpt-agent/.openai_key:/app/.openai_key:ro" \
+#     -v "$PWD/gpt-agent/workspace:/workspace" \
+#     gpt-agent
 #
-# /workspace is bind-mounted to ocmicro/workspace, so files the agent writes show
+# /workspace is bind-mounted to gpt-agent/workspace, so files the agent writes show
 # up there on the host as they change, and survive the container.
 FROM alpine:3.22
 

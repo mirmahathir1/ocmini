@@ -8,7 +8,7 @@ import tempfile
 
 from prompts.bash_description import BASH_DESCRIPTION
 
-TMP = os.path.join(tempfile.gettempdir(), "ocmicro")
+TMP = os.path.join(tempfile.gettempdir(), "gpt-agent")
 
 
 def bash_tool():

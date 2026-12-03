@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ocmicro: opencode's agent loop in one file, with a single `bash` tool.
+"""gpt-agent: opencode's agent loop in one file, with a single `bash` tool.
 
 Same request as opencode sends for OpenAI reasoning models, minus streaming: a
 stateless Responses API call (store: false) that replays every reasoning item's
@@ -7,9 +7,9 @@ encrypted_content, function call, and function output on each request, looping
 until a step ends without tool calls.
 
 Usage:
-  python3 ocmicro/main.py
+  python3 gpt-agent/main.py
 
-The API key is read from ocmicro/.openai_key (gitignored).
+The API key is read from gpt-agent/.openai_key (gitignored).
 """
 
 import json
@@ -43,7 +43,7 @@ def step():
         headers={
             "authorization": f"Bearer {key}",
             "content-type": "application/json",
-            "user-agent": "ocmicro/0.1",
+            "user-agent": "gpt-agent/0.1",
         },
         method="POST",
     )
