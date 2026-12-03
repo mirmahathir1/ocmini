@@ -21,7 +21,7 @@ import utils
 from system_prompt import SYSTEM_PROMPT
 
 key = utils.api_key()
-schemas = [tools.bash_tool()]
+tool_schemas = [tools.bash_tool()]
 
 
 def step():
@@ -34,7 +34,7 @@ def step():
         "include": ["reasoning.encrypted_content"],
         "reasoning": {"effort": "medium", "summary": "auto"},
         "text": {"verbosity": "low"},
-        "tools": schemas,
+        "tools": tool_schemas,
         "tool_choice": "auto",
     }
     request = urllib.request.Request(
