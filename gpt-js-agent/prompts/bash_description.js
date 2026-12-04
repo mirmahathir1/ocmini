@@ -1,6 +1,3 @@
-// opencode's src/tool/shell/shell.txt rendered for a POSIX shell by
-// src/tool/shell/prompt.ts. Lines that point at the read/edit/write/glob/grep
-// tools are reworded for a bash-only agent.
 export const BASH_DESCRIPTION = `Executes a given bash command in a persistent shell session, ensuring proper handling and security measures.
 
 Be aware: OS: {os}, Shell: {shell}

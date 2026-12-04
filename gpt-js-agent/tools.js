@@ -1,5 +1,3 @@
-/** The bash tool: its schema for the model, and running the calls the model makes. */
-
 import { spawnSync } from "node:child_process";
 import * as os from "node:os";
 import * as path from "node:path";
@@ -32,9 +30,6 @@ export function bashTool() {
 }
 
 export function runBash(args) {
-  // `bash -c command` with stdin from /dev/null and stderr in the same pipe as stdout,
-  // so the two stay in the order they were written. Node cannot give one pipe to both
-  // fds, so an outer bash applies 2>&1 and execs the real one.
   const result = spawnSync("bash", ["-c", 'exec bash -c "$1" 2>&1', "bash", args.command], {
     cwd: args.workdir,
     stdio: ["ignore", "pipe", "pipe"],

@@ -1,8 +1,3 @@
-// Adapted from opencode's packages/opencode/src/session/prompt/meta.txt: the
-// OpenCode and model identity and the User Help section are removed, File
-// Operations is rewritten for bash, and the TodoWrite, Task, and OpenCode
-// Specifics (WebFetch, plan mode) sections are dropped because gpt-js-agent has no
-// such tools.
 export const SYSTEM_PROMPT = `You are a coding agent that helps users with software engineering tasks. You are powered by an LLM.
 
 Use the instructions below and the tools available to assist the user.

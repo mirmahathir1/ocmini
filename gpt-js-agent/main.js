@@ -1,18 +1,4 @@
 #!/usr/bin/env node
-/**
- * gpt-js-agent: gpt-agent in JavaScript. opencode's agent loop in one file, with a
- * single `bash` tool.
- *
- * Same request as opencode sends for OpenAI reasoning models, minus streaming: a
- * stateless Responses API call (store: false) that replays every reasoning item's
- * encrypted_content, function call, and function output on each request, looping
- * until a step ends without tool calls.
- *
- * Usage:
- *   node gpt-js-agent/main.js
- *
- * The API key is read from gpt-js-agent/.openai_key (gitignored).
- */
 
 import * as readline from "node:readline";
 
@@ -24,7 +10,6 @@ import { SYSTEM_PROMPT } from "./prompts/system_prompt.js";
 const key = utils.apiKey();
 const toolSchemas = [tools.bashTool()];
 
-/** One provider turn: send the request, print the reply, return its output items. */
 async function step() {
   const body = {
     model: "gpt-6-astra",
@@ -46,7 +31,6 @@ async function step() {
     },
     body: JSON.stringify(body),
   });
-  // fetch resolves on any status; stop on an error status, as urlopen does in gpt-agent.
   const response = await r.json();
 
   const items = response.output;
@@ -62,16 +46,11 @@ async function step() {
   return items;
 }
 
-/** Run steps until the model answers without calling a tool, like opencode's session loop. */
 async function turn(prompt) {
   conversation.addUserPrompt(prompt);
   while (true) {
-    // Send the whole conversation so far to the model and get back its reply items:
-    // reasoning, text, and any bash calls it wants run before it answers.
     const modelOutputs = await step();
-    // The reply goes in first, so each tool output lands after the call it answers.
     conversation.addModelOutput(modelOutputs);
-    // Pick out the tool calls the model wants run.
     const toolCalls = modelOutputs.filter((item) => item.type === "function_call");
     for (const toolCall of toolCalls) {
       console.log(`$ ${JSON.parse(toolCall.arguments).command}`);
@@ -79,7 +58,6 @@ async function turn(prompt) {
       console.log(toolOutput);
       conversation.addToolOutput(toolCall, toolOutput);
     }
-    // No tool calls means the model has given its final answer, so the turn is over.
     if (toolCalls.length === 0) {
       return;
     }
@@ -88,7 +66,6 @@ async function turn(prompt) {
 
 async function main() {
   conversation.initializeConversation(SYSTEM_PROMPT, utils.environment("gpt-6-astra"));
-  // A line typed while a turn runs waits in rl and becomes the next prompt.
   const rl = readline.createInterface({ input: process.stdin, terminal: false });
   process.stdout.write("\n> ");
   for await (const line of rl) {
